@@ -1,0 +1,7 @@
+# Core paths (RSS gatherer + calibration gate) need only the Python 3.9+
+# standard library — nothing here is required for them.
+#
+# The line below is ONLY for the optional official-API gatherer
+# (scripts/fetch_reddit.py), which needs a free Reddit app. The zero-setup
+# RSS gatherer (scripts/fetch_reddit_rss.py) does not need it.
+praw>=7.7

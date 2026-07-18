@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://artifact-mining.local/schemas/artifact.schema.json",
+  "title": "Raw Artifact (Layer B gatherer output -> Layer A ingest)",
+  "description": "One line of harvested self-disclosure, as emitted by a fetcher and consumed by the skill's Phase 1 ingest. Gatherers stay solution-neutral: they pull broadly, never by solution keyword.",
+  "type": "object",
+  "required": ["source", "venue", "url", "date", "kind", "body"],
+  "additionalProperties": true,
+  "properties": {
+    "source": { "type": "string", "description": "Gatherer family, e.g. 'reddit'. Future: 'youtube', 'forum'." },
+    "venue": { "type": "string", "description": "Specific place, e.g. 'r/plumbing', 'Contractor Talk', a YouTube channel." },
+    "url": { "type": ["string", "null"] },
+    "date": { "type": ["string", "null"], "description": "ISO date of the original." },
+    "kind": { "type": "string", "description": "submission | comment | review | post | transcript." },
+    "thread_id": { "type": ["string", "null"], "description": "Groups comments under one post (corroboration detection)." },
+    "parent_id": { "type": ["string", "null"] },
+    "author": { "type": ["string", "null"], "description": "Public username; used to count INDEPENDENT voices (after dedup)." },
+    "title": { "type": ["string", "null"] },
+    "body": { "type": "string", "description": "The verbatim text. This is the evidence; never edit it." },
+    "score": { "type": ["integer", "null"], "description": "Upvotes/likes. Context only, NOT a rubric marker." },
+    "synthetic": { "type": "boolean", "default": false, "description": "True for hand-written pipeline test data; never true for a real run." }
+  }
+}

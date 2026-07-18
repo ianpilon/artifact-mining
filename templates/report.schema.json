@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://artifact-mining.local/schemas/report.schema.json",
+  "title": "Artifact-Mining Report (final deliverable)",
+  "description": "The 'where to dig' payload. Spec sections 5 and 6. Ranked problem themes, not a quote firehose. The skill-fit pass is FENCED and runs LAST; it may only TAG clusters, never re-rank them.",
+  "type": "object",
+  "required": ["meta", "clusters", "calibration"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "description": "Run provenance.",
+      "required": ["population", "activity_surface", "sources", "input_count", "kept_count"],
+      "additionalProperties": true,
+      "properties": {
+        "population": { "type": "string", "description": "e.g. SMB owners/operators (<50 employees) and the people who work for them." },
+        "activity_surface": { "type": "string", "description": "Underlying job investigated, stated as a job not a product category." },
+        "sources": {
+          "type": "array",
+          "items": { "type": "object", "additionalProperties": true },
+          "description": "Per-source record including the access method used (spec section 7: flag, don't hand-wave)."
+        },
+        "input_count": { "type": "integer", "description": "Total artifacts ingested before dedup/scoring." },
+        "kept_count": { "type": "integer", "description": "Artifacts that survived dedup and scored as signals. Precision over recall: throwing away 9,900 of 10,000 is the job." }
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "description": "Golden-set gate result (spec section 3). Must pass before this report is trusted.",
+      "required": ["passed", "failures"],
+      "additionalProperties": false,
+      "properties": {
+        "passed": { "type": "boolean" },
+        "failures": { "type": "array", "items": { "type": "string" }, "description": "ids / reasons for any drift; empty when passed." }
+      }
+    },
+    "clusters": {
+      "type": "array",
+      "description": "Top 6-8 ranked problem themes. Ranked BLIND to the solution (section 1 + governing principle). Ranked by: independent-source count, consequence/wallet density, average heat. Volume of low-marker mentions ranks low.",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": ["rank", "problem_statement", "marker_profile", "source_diversity", "heat_avg", "top_verbatims"],
+        "additionalProperties": false,
+        "properties": {
+          "rank": { "type": "integer", "minimum": 1 },
+          "cluster_id": { "type": "string" },
+          "problem_statement": {
+            "type": "string",
+            "description": "One line, in the POPULATION'S own language. By job-to-be-done, not keyword."
+          },
+          "marker_profile": {
+            "type": "object",
+            "description": "Marker density across the cluster.",
+            "additionalProperties": false,
+            "properties": {
+              "workaround": { "type": "number" },
+              "frequency": { "type": "number" },
+              "consequence": { "type": "number" },
+              "wallet": { "type": "number" }
+            }
+          },
+          "source_diversity": {
+            "type": "object",
+            "description": "Independent venues + voices confirming this cluster. A cluster confirmed across reviews AND forums AND comments is stronger than one concentrated in a single venue.",
+            "additionalProperties": false,
+            "properties": {
+              "venues": { "type": "array", "items": { "type": "string" } },
+              "independent_voices": { "type": "integer" }
+            }
+          },
+          "heat_avg": { "type": "number", "description": "Average heat_score of signals in the cluster." },
+          "top_verbatims": {
+            "type": "array",
+            "description": "The 3 hottest verbatims under this cluster, unedited, with source+url.",
+            "minItems": 0,
+            "maxItems": 3,
+            "items": { "type": "object", "additionalProperties": true }
+          },
+          "skill_fit": {
+            "type": ["object", "null"],
+            "description": "FENCED PASS ONLY (section 6). Added after ranking is locked. Must NOT change rank or filter clusters.",
+            "additionalProperties": false,
+            "properties": {
+              "fit": { "enum": ["strong-fit", "partial-fit", "no-fit"] },
+              "why": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "notable_non_fit": {
+      "type": "array",
+      "description": "High-heat clusters that are NOT a fit for the builder's skills. The most valuable output of the run: a signal to expand what you build, or the wedge you hadn't considered. Call these out, do not bury them.",
+      "items": { "type": "object", "additionalProperties": true }
+    }
+  }
+}

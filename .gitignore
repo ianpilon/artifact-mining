@@ -1,0 +1,12 @@
+/tmp/
+*.pyc
+__pycache__/
+
+# layer B: local python env for the reddit gatherer
+.venv/
+
+# credentials — never commit
+config/reddit.env
+
+# harvested data (keep sample-artifacts.jsonl, ignore real runs)
+data/artifacts-*.jsonl

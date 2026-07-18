@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "population": "SMB owners/operators (~<50 employees) and the people who work for them — auto-mechanic trade",
+    "activity_surface": "how they capture / find / hand off / act on information running the business",
+    "run_date": "2026-07-02",
+    "sources": [
+      {"venue": "r/AskMechanics", "access_method": "public RSS (zero-setup, no login)", "artifacts": 31}
+    ],
+    "input_count": 31,
+    "kept_count": 0
+  },
+  "calibration": {
+    "passed": true,
+    "failures": [],
+    "note": "Gate initially caught a real inconsistency (C6 vs G8 — two trivial-sticky-note examples labeled differently). Fixed C6 to WEAK to match G8. Re-ran: 15/15."
+  },
+  "clusters": [],
+  "notable_non_fit": [],
+  "findings": {
+    "verdict": "NO SIGNALS. 0 of 31 artifacts survived the rubric + scope filter.",
+    "why": "r/AskMechanics is a CONSUMER-facing Q&A sub (car owners asking 'what is wrong with my car') plus banter. It is not where shop OPERATORS describe how they run the business. Almost every post is out of scope on POPULATION (consumer, not operator). The closest marker hits (electrical-tape / 'jury-rig' workarounds) were one-off personal-vehicle repairs and mechanic advice, not recurring operator workflow fires — so they failed on FREQUENCY and SCOPE even where the workaround marker fired.",
+    "what_would_have_counted": "An operator describing a recurring info-handling pain, e.g. 'I track which jobs need a callback in a notebook and last week I called the wrong customer' (workaround+frequency+consequence, in-scope population). Nothing like that appeared.",
+    "excluded_breakdown": {
+      "consumer_diagnostic_questions": 9,
+      "consumer_shop_complaints_no_workflow_pain": 2,
+      "banter_jokes_etymology": 20
+    },
+    "strategic_implication": "This is the tool working as designed: it refuses to manufacture fires from thin/wrong-population data (spec: 'optimize for precision, not recall'). The actionable insight is SOURCING, not scoring: to find auto-shop OPERATOR pains, target operator-side venues, not consumer Q&A.",
+    "recommended_next_sources": [
+      "r/Justrolledintotheshop (mechanics swapping shop stories — operator voice)",
+      "r/MechanicAdvice top threads are still consumer-facing; mine the COMMENTS by self-identified shop owners instead",
+      "Shop-management / flat-rate forums (e.g. themed threads on writing ROs, tracking comebacks, parts ordering)",
+      "Ask the operator-side question directly in operator spaces (the spec says discovery mines existing disclosure; operator disclosure lives in operator spaces)"
+    ]
+  },
+  "note_on_dataset_size": "31 artifacts is a thin, single-sub, rate-limited partial batch. Even the right venue would need a larger pull to surface 6-8 hot clusters. Treat this run as a pipeline proof + a sourcing lesson, not a conclusion about the auto-mechanic population."
+}

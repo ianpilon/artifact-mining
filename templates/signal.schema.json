@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://artifact-mining.local/schemas/signal.schema.json",
+  "title": "Dig Signal (per-text-unit)",
+  "description": "A single piece of self-disclosure scored against the rubric. Spec section 4. Optimize for precision, not recall: when in doubt, exclude.",
+  "type": "object",
+  "required": ["source", "verbatim", "activity", "markers", "heat_score", "notes"],
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "type": "string",
+      "description": "Where it came from, e.g. 'G2 / Amazon review / r/smallbusiness / YouTube comment'. Include the venue."
+    },
+    "url": { "type": ["string", "null"], "description": "Original link. Keep provenance; never paraphrase away the evidence." },
+    "date": { "type": ["string", "null"], "description": "ISO date of the original artifact, if known." },
+    "verbatim": {
+      "type": "string",
+      "description": "Exact quote, unedited. This is the evidence."
+    },
+    "activity": {
+      "type": "string",
+      "description": "The underlying JOB this relates to (capture / find / hand off / act on information), stated as the job, NOT a product category. Never a tool name."
+    },
+    "workaround": {
+      "type": ["string", "null"],
+      "description": "The duct-tape the author described, in their words, or null if none."
+    },
+    "markers": {
+      "type": "object",
+      "description": "The four pain markers. Each 0/1; note evidence in notes. Wallet and consequence carry ~2x weight in heat_score.",
+      "required": ["workaround", "frequency", "consequence", "wallet"],
+      "additionalProperties": false,
+      "properties": {
+        "workaround": { "type": "boolean", "description": "Manual/convoluted process, spreadsheet hack, 'what I do is...', duct-taped tool chain. Core signal." },
+        "frequency": { "type": "boolean", "description": "'every week', 'constantly', 'every time a customer...', daily/recurring cues. Recurring fire vs one-off." },
+        "consequence": { "type": "boolean", "description": "Something bad happened or nearly did: lost deal, missed appt, angry customer, stayed late." },
+        "wallet": { "type": "boolean", "description": "Paid for something, hired someone, or sinks real hours. Hardest-to-fake proxy for willingness to pay." }
+      }
+    },
+    "corroboration": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1,
+      "description": "Number of INDEPENDENT sources echoing this. Inflated by cross-post duplicates unless deduped first."
+    },
+    "heat_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Weighted sum of markers, consequence & wallet ~2x. Workaround alone is weak; workaround+frequency+(consequence OR wallet) is strong; emotional heat with no workaround is noise."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Why it scored as it did: which marker evidence fired and where in the verbatim."
+    },
+    "cluster_id": { "type": ["string", "null"], "description": "Assigned during clustering (section 5), not at scoring time." }
+  }
+}

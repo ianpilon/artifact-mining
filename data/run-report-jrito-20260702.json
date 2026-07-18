@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "population": "SMB operators + the people who work for them — auto-mechanic / dealership tech trade",
+    "activity_surface": "how they capture / find / hand off / act on information running the shop",
+    "run_date": "2026-07-02",
+    "sources": [{"venue": "r/Justrolledintotheshop", "access_method": "public RSS (zero-setup, no login)", "artifacts": 31}],
+    "input_count": 31,
+    "kept_count": 6
+  },
+  "calibration": {"passed": true, "failures": [], "note": "15/15 golden set reproduced."},
+  "clusters": [
+    {
+      "rank": 1,
+      "cluster_id": "service-info-mismatch",
+      "problem_statement": "The manufacturer's service info (TIS / repair manual) doesn't match the actual vehicle, so techs burn time tracing undocumented systems by hand — and customers can end up paying for the wrong fix.",
+      "marker_profile": {"workaround": 1.0, "frequency": 0.6, "consequence": 0.8, "wallet": 0.4},
+      "source_diversity": {"venues": ["r/Justrolledintotheshop"], "independent_voices": 5},
+      "heat_avg": 7.5,
+      "top_verbatims": [
+        {"author": "u/Drock967", "verbatim": "I check TIS and the only documented 12v outlet fuse is in the junction block under the glovebox... As I'm putting it back on I notice one of the fake vents is sli[ghtly off]... [the fuse was undocumented, hidden behind a panel]"},
+        {"author": "u/Drock967", "verbatim": "This customer has been to another dealership with this concern, they told her they couldn't figure it out... I hope Toyota fixes their RM before this becomes a customer pay issue and people have to pay out the wazoo for a new panel over a blown fuse that a less observant tech may not have known was there."},
+        {"author": "u/hourlyslugger", "verbatim": "Can you make a TAS report for missing RM info in TIS?"}
+      ],
+      "notes": "Corroborated across 5 independent voices in one thread (post + 4 commenters). Root cause echoed explicitly: OEM-sourced modules whose fuses aren't documented in the service info. Workaround = manual electrical tracing + filing TAS reports. Consequence = failed diagnoses at other shops + customer-pay risk. Strong, in-scope, recurring."
+    },
+    {
+      "rank": 2,
+      "cluster_id": "inadequate-writeup",
+      "problem_statement": "The 'customer states' write-up from the service writer isn't detailed enough, so the tech starts a diagnosis already behind — guessing at conditions the writer could have asked.",
+      "marker_profile": {"workaround": 0.5, "frequency": 0.7, "consequence": 0.3, "wallet": 0.2},
+      "source_diversity": {"venues": ["r/Justrolledintotheshop"], "independent_voices": 2},
+      "heat_avg": 4.5,
+      "top_verbatims": [
+        {"author": "u/pyotr_the_great", "verbatim": "The customer states is not detailed enough. I'm going to guess it's possible when it's cold outside the spring doesn't provide enough force..."},
+        {"author": "u/YinzerInEurope", "verbatim": "Why doesn't the damn writer simply say 'Are you making sure you pulled the lever?' instead of going through all this?"}
+      ],
+      "notes": "WEAK. In-scope (info hand-off writer->tech). One voice describes the workaround (guessing/inference); another vents with no workaround. No consequence/wallet stated. Kept because it's squarely on the info-handoff activity surface and adjacent to cluster #1."
+    },
+    {
+      "rank": 3,
+      "cluster_id": "parts-cross-reference-hack",
+      "problem_statement": "OEM parts pricing is extreme, so techs cross-reference cheaper compatible parts and physically swap components — a real, elaborate workaround for parts sourcing.",
+      "marker_profile": {"workaround": 1.0, "frequency": 0.3, "consequence": 0.2, "wallet": 0.5},
+      "source_diversity": {"venues": ["r/Justrolledintotheshop"], "independent_voices": 1},
+      "heat_avg": 4.0,
+      "top_verbatims": [
+        {"author": "u/Fixitsteven", "verbatim": "Lamborghini wanted $1,300 for a gas cap so I fixed it with a $40 Ford Focus cap... I noticed the plastic portion said FoMoCo so I did some digging and found a European Ford cap with the same guts. Took both caps apart, swapped everything over, verified with the smoke test."}
+      ],
+      "notes": "WEAK / SCOPE-EDGE. Genuinely elaborate workaround (the core marker fires hard), but the underlying job is parts procurement/cost, which sits at the edge of the 'find/act on information' surface, and it's framed as a triumph, not a recurring fire. No frequency-of-pain. Kept as a weak candidate, flagged honestly."
+    }
+  ],
+  "notable_non_fit": [],
+  "honest_caveats": {
+    "dataset": "31 artifacts, single sub, rate-limited partial pull. A real 'where to dig' report wants 6-8 hot clusters; this surfaced 1 strong + 2 weak. Treat as directional, not conclusive.",
+    "excluded": "24 of 31 excluded: shop humor (sticker balls, gun-in-car, apprentice-sign jokes), milestone posts, and out-of-scope observations (consumers, workforce-training). Precision over recall held.",
+    "why_this_venue_worked": "r/Justrolledintotheshop is operator-voice (mechanics/techs), so the population filter passed and real workflow pain surfaced — unlike the consumer-facing r/AskMechanics run which returned 0 signals."
+  },
+  "skill_fit_pass": {
+    "note": "FENCED pass, run LAST, READ-ONLY. Tags only; does not change ranking above.",
+    "tags": [
+      {"cluster_id": "service-info-mismatch", "rank": 1, "fit": "partial-fit", "why": "A knowledge-capture system could house community-discovered corrections to the OEM service info (the undocumented fuses techs find). But it can't fix the root cause (OEM docs wrong at the source) and can't do the live electrical tracing — so it addresses the 'don't lose what we learned' half, not the whole job."},
+      {"cluster_id": "inadequate-writeup", "rank": 2, "fit": "partial-fit", "why": "Voice-driven capture is a natural fit for the writer->tech handoff: a writer could speak a structured 'customer states' note hands-free at the counter. But the pain is also a process/training gap, not purely a capture problem."},
+      {"cluster_id": "parts-cross-reference-hack", "rank": 3, "fit": "no-fit", "why": "The job is physical part interchangeability + pricing, not information capture/retrieval. Neither capability addresses it."}
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+# Tradespeople subreddits — where plumbers, electricians, HVAC, builders, painters,
+# mechanics, landscapers, etc. actually talk. One per line. The gatherer pulls from
+# ALL of these by default (run with no --subs). Add/remove to taste.
+#
+# These are chosen for signal density: lots of "what I do is..." walkthroughs,
+# workflow talk, and "this is exactly my problem" agreement clusters.
+plumbing
+Plumbing
+electricians
+HVAC
+hvac
+Construction
+Carpentry
+roofing
+Roofing
+painting
+PaintingPros
+AutoDetailing
+AskMechanics
+MechanicAdvice
+landscaping
+Landscaping
+sweatystartup
+smallbusiness
+Tools
+skookum
